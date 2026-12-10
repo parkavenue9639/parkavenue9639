@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="248" viewBox="0 0 432 248" role="img" aria-labelledby="proj_dynamic_article_dark_title">
+  <title id="proj_dynamic_article_dark_title">dynamic-article — Agent skill turning papers &amp; technical notes into self-contained animated one-page preprints with synced highlights &amp; 24s silent loops.</title>
+  <defs>
+    <linearGradient id="proj_dynamic_article_dark_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b111d" />
+      <stop offset="100%" stop-color="#080d17" />
+    </linearGradient>
+    <linearGradient id="proj_dynamic_article_dark_top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#f472b6" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="proj_dynamic_article_dark_dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#213452" fill-opacity="0.42" />
+    </pattern>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .flow-fwd { stroke-dasharray: 5 5; animation: dashFwd 1.8s linear infinite; }
+      .flow-rev { stroke-dasharray: 5 6; animation: dashRev 2.6s linear infinite; }
+      .pulse { animation: softPulse 2.4s ease-in-out infinite; }
+      @keyframes dashFwd { to { stroke-dashoffset: -20; } }
+      @keyframes dashRev { to { stroke-dashoffset: 22; } }
+      @keyframes softPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-fwd, .flow-rev, .pulse { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="430" height="246" rx="16" fill="url(#proj_dynamic_article_dark_bg)" stroke="#1e2e48" stroke-width="1.2" />
+  <rect x="1" y="1" width="430" height="246" rx="16" fill="url(#proj_dynamic_article_dark_dots)" />
+  <rect x="20" y="1" width="260" height="2.5" rx="1.25" fill="url(#proj_dynamic_article_dark_top)" />
+
+  <!-- kicker & meta -->
+  <text x="26" y="34" class="mono" font-size="11" font-weight="700" fill="#f472b6">03 · PAPER SKILL</text>
+  <g><rect x="372.5" y="20.0" width="35.5" height="21.0" rx="10.5" fill="#121d31" stroke="#243756" stroke-width="1" /><text x="380.5" y="34.5" class="mono" font-size="10.5" fill="#95a7c2">MIT</text></g> <g><rect x="326.0" y="20.0" width="39.5" height="21.0" rx="10.5" fill="rgba(244,114,182,0.14)" stroke="#f472b6" stroke-width="1" /><text x="334.0" y="34.5" class="mono" font-size="10.5" fill="#f472b6" font-weight="600">★ 2</text></g>
+
+  <!-- icon & title -->
+  <g transform="translate(26, 62)">
+    <rect x="0" y="0" width="28" height="28" rx="8" fill="rgba(244,114,182,0.14)" stroke="#f472b6" stroke-opacity="0.45" />
+    <rect x="6.5" y="5.5" width="15" height="17" rx="2.5" fill="none" stroke="#f472b6" stroke-width="1.6" />
+    <line x1="9.5" y1="10" x2="18.5" y2="10" stroke="#f472b6" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="9.5" y1="14" x2="16.5" y2="14" stroke="#95a7c2" stroke-width="1.5" stroke-linecap="round" />
+    <circle cx="17.5" cy="18" r="2.1" fill="#f472b6" class="pulse" />
+  </g>
+  <text x="64" y="84" class="sans" font-size="19.5" font-weight="700" fill="#e6edf3">dynamic-article</text>
+
+  <!-- description -->
+  <text x="26" y="112.0" class="sans" font-size="13.0" fill="#95a7c2">Agent skill turning papers &amp; technical notes</text>
+  <text x="26" y="133.0" class="sans" font-size="13.0" fill="#95a7c2">into self-contained animated one-page preprints</text>
+  <text x="26" y="154.0" class="sans" font-size="13.0" fill="#95a7c2">with synced highlights &amp; 24s silent loops.</text>
+
+
+  <!-- tags -->
+  <g><rect x="26.0" y="204.0" width="44.8" height="22.0" rx="11.0" fill="#121d31" stroke="#243756" stroke-width="1" /><text x="35.0" y="219.2" class="mono" font-size="10.8" fill="#b8cae2">HTML</text></g>
+  <g><rect x="78.3" y="204.0" width="98.4" height="22.0" rx="11.0" fill="#121d31" stroke="#243756" stroke-width="1" /><text x="87.3" y="219.2" class="mono" font-size="10.8" fill="#b8cae2">Agent Skills</text></g>
+  <g><rect x="184.2" y="204.0" width="71.6" height="22.0" rx="11.0" fill="#121d31" stroke="#243756" stroke-width="1" /><text x="193.2" y="219.2" class="mono" font-size="10.8" fill="#b8cae2">24s Loop</text></g>
+</svg>

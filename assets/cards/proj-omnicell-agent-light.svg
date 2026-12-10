@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="388" height="214" viewBox="0 0 388 214" role="img" aria-labelledby="proj_omnicell_agent_light_title">
+  <title id="proj_omnicell_agent_light_title">OmniCell-Agent — Observable research agent for reproducible single-cell RNA-seq analysis workflows.</title>
+  <defs>
+    <linearGradient id="proj_omnicell_agent_light_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f6f8fc" />
+    </linearGradient>
+    <linearGradient id="proj_omnicell_agent_light_top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#059669" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="proj_omnicell_agent_light_dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" fill-opacity="0.55" />
+    </pattern>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .flow-fwd { stroke-dasharray: 5 5; animation: dashFwd 1.8s linear infinite; }
+      .flow-rev { stroke-dasharray: 5 6; animation: dashRev 2.6s linear infinite; }
+      .pulse { animation: softPulse 2.4s ease-in-out infinite; }
+      @keyframes dashFwd { to { stroke-dashoffset: -20; } }
+      @keyframes dashRev { to { stroke-dashoffset: 22; } }
+      @keyframes softPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-fwd, .flow-rev, .pulse { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="386" height="212" rx="16" fill="url(#proj_omnicell_agent_light_bg)" stroke="#d5dfe9" stroke-width="1.2" />
+  <rect x="1" y="1" width="386" height="212" rx="16" fill="url(#proj_omnicell_agent_light_dots)" />
+  <rect x="20" y="1" width="260" height="2.5" rx="1.25" fill="url(#proj_omnicell_agent_light_top)" />
+
+  <!-- kicker & meta -->
+  <text x="26" y="34" class="mono" font-size="11" font-weight="700" fill="#059669">06 · APPLIED AI</text>
+  <g><rect x="289.4" y="20.0" width="74.6" height="21.0" rx="10.5" fill="#eef3f9" stroke="#cfdbe9" stroke-width="1" /><text x="297.4" y="34.5" class="mono" font-size="10.5" fill="#475569">scRNA-seq</text></g>
+
+  <!-- icon & title -->
+  <g transform="translate(26, 56)">
+    <rect x="0" y="0" width="28" height="28" rx="8" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-opacity="0.45" />
+    <circle cx="14" cy="14" r="7.5" fill="none" stroke="#059669" stroke-width="1.6" />
+    <circle cx="12.5" cy="13" r="2.6" fill="#059669" />
+    <circle cx="17.5" cy="16.5" r="1.4" fill="#0284c7" />
+    <circle cx="16.8" cy="10.2" r="1.1" fill="#059669" />
+  </g>
+  <text x="64" y="78" class="sans" font-size="18.5" font-weight="700" fill="#0f172a">OmniCell-Agent</text>
+
+  <!-- description -->
+  <text x="26" y="102.0" class="sans" font-size="13.0" fill="#475569">Observable research agent for reproducible</text>
+  <text x="26" y="121.5" class="sans" font-size="13.0" fill="#475569">single-cell RNA-seq analysis workflows.</text>
+
+
+  <!-- tags -->
+  <g><rect x="26.0" y="170.0" width="78.3" height="22.0" rx="11.0" fill="#eef3f9" stroke="#cfdbe9" stroke-width="1" /><text x="35.0" y="185.2" class="mono" font-size="10.8" fill="#334155">LangGraph</text></g>
+  <g><rect x="111.8" y="170.0" width="64.9" height="22.0" rx="11.0" fill="#eef3f9" stroke="#cfdbe9" stroke-width="1" /><text x="120.8" y="185.2" class="mono" font-size="10.8" fill="#334155">FastAPI</text></g>
+  <g><rect x="184.2" y="170.0" width="51.5" height="22.0" rx="11.0" fill="#eef3f9" stroke="#cfdbe9" stroke-width="1" /><text x="193.2" y="185.2" class="mono" font-size="10.8" fill="#334155">React</text></g>
+</svg>

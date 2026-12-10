@@ -50,15 +50,15 @@ AGENTS = [
 
 # --- ls -al entries: repos only; selection index = command index % len ---
 ENTRIES = [
-    ('drwxr-xr-x', 'external-agent-mcp/', '7'),
-    ('drwxr-xr-x', 'jaeger-mcp/', '21'),
+    ('drwxr-xr-x', 'agent-friendly-repo/', '28'),
+    ('drwxr-xr-x', 'omp-anvil/', '19'),
     ('drwxr-xr-x', 'jevloop/', '42'),
-    ('drwxr-xr-x', 'loop-engineering/', '33'),
+    ('drwxr-xr-x', 'dynamic-article/', '16'),
 ]
 
 # --- permanent detail grid, 2 cols x 4 rows (repos live in ls, status on card) ---
-DETAIL_L = [('os', 'macOS · Linux'), ('ai', 'langgraph · mcp · mlx'),
-            ('llm', 'only when needed'), ('work', 'agents · mcp · tooling')]
+DETAIL_L = [('os', 'macOS · Linux'), ('ai', 'harness · skills · mcp'),
+            ('llm', 'only when needed'), ('work', 'agents · verify · tooling')]
 DETAIL_R = [('stack', 'python · ts · fastapi'), ('loop', 'observe → execute → ledger'),
             ('fails', 'loudly, then stops'), ('rule', 'write less, bug less')]
 DETAIL_Y = [150, 176, 202, 228]
@@ -260,6 +260,7 @@ svg = (svg.replace('__CLIPS__', '\n'.join(clips))
           .replace('__BODY__', '\n'.join(bodies)))
 assert '__' not in svg, 'unreplaced placeholder'
 
-with open('/Users/luchong/PycharmProjects/parkavenue9639/assets/profile-hero.svg', 'w') as f:
-    f.write(svg)
-print('written', len(svg), 'bytes; canvas 1200x440, slot', SLOT, 's, cycle', CYCLE, 's')
+from pathlib import Path
+out_path = Path(__file__).resolve().parent.parent / 'assets' / 'profile-hero.svg'
+out_path.write_text(svg, encoding='utf-8')
+print('written', len(svg), 'bytes to', out_path, '; canvas 1200x440, slot', SLOT, 's, cycle', CYCLE, 's')

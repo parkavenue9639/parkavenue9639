@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="316" viewBox="0 0 1200 316" role="img" aria-labelledby="arch_light_title">
+  <title id="arch_light_title">Agent Engineering Control Plane Architecture Blueprint</title>
+  <defs>
+    <linearGradient id="arch_light_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f6f8fc" />
+    </linearGradient>
+    <linearGradient id="arch_light_top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#0284c7" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="arch_light_dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" fill-opacity="0.55" />
+    </pattern>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .flow-fwd { stroke-dasharray: 5 5; animation: dashFwd 1.8s linear infinite; }
+      .flow-rev { stroke-dasharray: 5 6; animation: dashRev 2.6s linear infinite; }
+      .pulse { animation: softPulse 2.4s ease-in-out infinite; }
+      @keyframes dashFwd { to { stroke-dashoffset: -20; } }
+      @keyframes dashRev { to { stroke-dashoffset: 22; } }
+      @keyframes softPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-fwd, .flow-rev, .pulse { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1198" height="314" rx="16" fill="url(#arch_light_bg)" stroke="#d5dfe9" stroke-width="1.2" />
+  <rect x="1" y="1" width="1198" height="314" rx="16" fill="url(#arch_light_dots)" />
+  <rect x="20" y="1" width="260" height="2.5" rx="1.25" fill="url(#arch_light_top)" />
+
+  <!-- top blueprint bar -->
+  <text x="28" y="34" class="mono" font-size="12" font-weight="700" fill="#0f172a">CONTROL PLANE <tspan fill="#64748b">//</tspan> <tspan fill="#0284c7">SYSTEM ARCHITECTURE</tspan></text>
+  <circle cx="916" cy="30" r="3.5" fill="#059669" class="pulse" />
+  <text x="928" y="34" class="mono" font-size="11" fill="#475569">OBSERVABLE · VERIFIABLE · STOPPABLE</text>
+
+  <g>
+    <rect x="28" y="58" width="344" height="194" rx="12" fill="#f1f5fb" stroke="#d4dfee" stroke-width="1.1" />
+    <rect x="42" y="59" width="118" height="2.5" rx="1.25" fill="#ea580c" />
+    <text x="44" y="85" class="mono" font-size="12" font-weight="700" fill="#ea580c">01 · GOVERNANCE &amp; SKILLS</text>
+    <text x="44" y="106" class="sans" font-size="12" fill="#475569">Human specs, bounded loops &amp; visual comms</text>
+    <rect x="42" y="124" width="316" height="31" rx="8" fill="#ffffff" stroke="#d4dfee" stroke-width="1" />
+    <circle cx="56" cy="139.5" r="3" fill="#ea580c" />
+    <text x="67" y="143.5" class="mono" font-size="12" font-weight="600" fill="#0f172a">agent-friendly-repo</text>
+    <text x="348" y="143.5" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">harness · verifiers</text>
+    <rect x="42" y="163" width="316" height="31" rx="8" fill="#ffffff" stroke="#d4dfee" stroke-width="1" />
+    <circle cx="56" cy="178.5" r="3" fill="#ea580c" />
+    <text x="67" y="182.5" class="mono" font-size="12" font-weight="600" fill="#0f172a">loop-engineering</text>
+    <text x="348" y="182.5" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">maker-checker goals</text>
+    <rect x="42" y="202" width="316" height="31" rx="8" fill="#ffffff" stroke="#d4dfee" stroke-width="1" />
+    <circle cx="56" cy="217.5" r="3" fill="#ea580c" />
+    <text x="67" y="221.5" class="mono" font-size="12" font-weight="600" fill="#0f172a">dynamic-article</text>
+    <text x="348" y="221.5" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">animated preprints</text>
+  </g>
+  <g>
+    <rect x="428" y="58" width="344" height="194" rx="12" fill="#f1f5fb" stroke="#d4dfee" stroke-width="1.1" />
+    <rect x="442" y="59" width="118" height="2.5" rx="1.25" fill="#0284c7" />
+    <text x="444" y="85" class="mono" font-size="12" font-weight="700" fill="#0284c7">02 · HARNESS &amp; RUNTIME</text>
+    <text x="444" y="106" class="sans" font-size="12" fill="#475569">Model routing, guarded tools &amp; sandboxes</text>
+    <rect x="442" y="124" width="316" height="31" rx="8" fill="#ffffff" stroke="#d4dfee" stroke-width="1" />
+    <circle cx="456" cy="139.5" r="3" fill="#0284c7" />
+    <text x="467" y="143.5" class="mono" font-size="12" font-weight="600" fill="#0f172a">omp-anvil</text>
+    <text x="748" y="143.5" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">worker host · routing</text>
+    <rect x="442" y="163" width="316" height="31" rx="8" fill="#ffffff" stroke="#d4dfee" stroke-width="1" />
+    <circle cx="456" cy="178.5" r="3" fill="#0284c7" />
+    <text x="467" y="182.5" class="mono" font-size="12" font-weight="600" fill="#0f172a">jevloop</text>
+    <text x="748" y="182.5" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">System-1 Jev · Docker</text>
+    <rect x="442" y="202" width="316" height="31" rx="8" fill="#ffffff" stroke="#d4dfee" stroke-width="1" />
+    <circle cx="456" cy="217.5" r="3" fill="#0284c7" />
+    <text x="467" y="221.5" class="mono" font-size="12" font-weight="600" fill="#0f172a">external-agent-mcp</text>
+    <text x="748" y="221.5" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">async CLI delegation</text>
+  </g>
+  <g>
+    <rect x="828" y="58" width="344" height="194" rx="12" fill="#f1f5fb" stroke="#d4dfee" stroke-width="1.1" />
+    <rect x="842" y="59" width="118" height="2.5" rx="1.25" fill="#059669" />
+    <text x="844" y="85" class="mono" font-size="12" font-weight="700" fill="#059669">03 · OBSERVE &amp; APPLIED AI</text>
+    <text x="844" y="106" class="sans" font-size="12" fill="#475569">Read-only telemetry &amp; reproducible science</text>
+    <rect x="842" y="124" width="316" height="31" rx="8" fill="#ffffff" stroke="#d4dfee" stroke-width="1" />
+    <circle cx="856" cy="139.5" r="3" fill="#059669" />
+    <text x="867" y="143.5" class="mono" font-size="12" font-weight="600" fill="#0f172a">jaeger-mcp</text>
+    <text x="1148" y="143.5" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">privacy-aware traces</text>
+    <rect x="842" y="163" width="316" height="31" rx="8" fill="#ffffff" stroke="#d4dfee" stroke-width="1" />
+    <circle cx="856" cy="178.5" r="3" fill="#059669" />
+    <text x="867" y="182.5" class="mono" font-size="12" font-weight="600" fill="#0f172a">OmniCell-Agent</text>
+    <text x="1148" y="182.5" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">scRNA-seq workflow</text>
+    <rect x="842" y="202" width="316" height="31" rx="8" fill="#ffffff" stroke="#d4dfee" stroke-width="1" />
+    <circle cx="856" cy="217.5" r="3" fill="#059669" />
+    <text x="867" y="221.5" class="mono" font-size="12" font-weight="600" fill="#0f172a">oss-ledger</text>
+    <text x="1148" y="221.5" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">orca · cc-switch · magpie</text>
+  </g>
+  <!-- forward control flow -->
+  <g>
+    <line x1="374" y1="154" x2="424" y2="154" stroke="#ea580c" stroke-width="1.8" class="flow-fwd" />
+    <polygon points="426,154 418,149.5 418,158.5" fill="#ea580c" />
+    <text x="400" y="142" text-anchor="middle" class="mono" font-size="9.5" fill="#64748b">bounds</text>
+
+    <line x1="774" y1="154" x2="824" y2="154" stroke="#0284c7" stroke-width="1.8" class="flow-fwd" />
+    <polygon points="826,154 818,149.5 818,158.5" fill="#0284c7" />
+    <text x="800" y="142" text-anchor="middle" class="mono" font-size="9.5" fill="#64748b">signals</text>
+  </g>
+
+  <!-- closed-loop feedback bus -->
+  <g>
+    <path d="M 1000 253 L 1000 282 Q 1000 290 992 290 L 208 290 Q 200 290 200 282 L 200 256"
+          fill="none" stroke="#059669" stroke-width="1.5" stroke-opacity="0.75" class="flow-rev" />
+    <polygon points="200,253 195.5,261 204.5,261" fill="#059669" />
+    <rect x="386" y="276" width="428" height="24" rx="12" fill="#ffffff" stroke="#d4dfee" stroke-width="1" />
+    <text x="600" y="292" text-anchor="middle" class="mono" font-size="11" fill="#475569">◀──  evidence · trace · independent verification · human gate  ──</text>
+  </g>
+</svg>
