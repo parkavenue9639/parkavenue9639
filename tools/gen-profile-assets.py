@@ -12,13 +12,14 @@ Zero external dependencies; run `python3 tools/gen-profile-assets.py` after any 
 
 from __future__ import annotations
 
+import base64
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 CARDS = ASSETS / "cards"
-
+OSS_ICONS = ROOT / "tools" / "oss-icons"
 FONT_SANS = 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif'
 FONT_MONO = 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace'
 
@@ -469,6 +470,53 @@ def build_project_card(spec: dict, theme_name: str) -> str:
 # ---------------------------------------------------------------------------
 # 3. Open Source Ledger Cards (388 x 214)
 # ---------------------------------------------------------------------------
+def oss_icon_defs_and_markup(slug: str, uid: str, t: dict) -> tuple[str, str]:
+    """Return (clip_def, icon_group) for a 36x36 official OSS project icon."""
+    clip_id = f"{uid}_iconclip"
+    clip_def = f'    <clipPath id="{clip_id}"><rect x="0" y="0" width="36" height="36" rx="9" /></clipPath>'
+
+    if slug == "pawbench":
+        # Official PawBench favicon vector scaled cleanly into 36x36
+        body = (
+            f'<g clip-path="url(#{clip_id})">'
+            f'<g transform="scale(0.5625)">'
+            f'<rect width="64" height="64" rx="14" fill="#0f766e" />'
+            f'<g fill="#ffffff">'
+            f'<ellipse cx="32" cy="40" rx="13" ry="10" />'
+            f'<circle cx="16" cy="26" r="6" />'
+            f'<circle cx="48" cy="26" r="6" />'
+            f'<circle cx="22" cy="14" r="5" />'
+            f'<circle cx="42" cy="14" r="5" />'
+            f'</g></g></g>'
+            f'<rect x="0.5" y="0.5" width="35" height="35" rx="8.5" fill="none" stroke="{t["panel_border"]}" stroke-width="1" />'
+        )
+        return clip_def, body
+
+    png_map = {
+        "orca": "orca.png",
+        "cc-switch": "cc-switch.png",
+        "magpie": "magpie.png",
+        "agnes-harness": "agnes-harness.png",
+        "magpie-plugins": "magpie.png",
+    }
+    png_path = OSS_ICONS / png_map[slug]
+    b64 = base64.b64encode(png_path.read_bytes()).decode("ascii")
+    extra_badge = ""
+    if slug == "magpie-plugins":
+        extra_badge = (
+            f'<circle cx="31" cy="31" r="7.5" fill="{t["emerald"]}" stroke="{t["bg0"]}" stroke-width="2" />'
+            f'<path d="M28.2 31 h5.6 M31 28.2 v5.6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />'
+        )
+    body = (
+        f'<rect x="0" y="0" width="36" height="36" rx="9" fill="{t["panel"]}" />'
+        f'<image href="data:image/png;base64,{b64}" x="0" y="0" width="36" height="36" '
+        f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{clip_id})" />'
+        f'<rect x="0.5" y="0.5" width="35" height="35" rx="8.5" fill="none" stroke="{t["panel_border"]}" stroke-width="1" />'
+        f'{extra_badge}'
+    )
+    return clip_def, body
+
+
 def build_oss_card(spec: dict, theme_name: str) -> str:
     t = THEMES[theme_name]
     w, h = 388, 214
@@ -477,6 +525,7 @@ def build_oss_card(spec: dict, theme_name: str) -> str:
     uid = f'oss_{spec["slug"].replace("-", "_")}_{theme_name}'
 
     owner, repo = spec["repo"].split("/", 1)
+    icon_clip, icon_body = oss_icon_defs_and_markup(spec["slug"], uid, t)
 
     # Top-right contribution status pill
     b_text = spec["badge"]
@@ -492,15 +541,19 @@ def build_oss_card(spec: dict, theme_name: str) -> str:
         )
 
     chips = chip_row(22, h - 38, spec["tags"], t, gap=7, font_size=10.5, height=21)
+    defs = base_defs(uid, t, badge_color).replace("  </defs>", f"{icon_clip}\n  </defs>")
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="{uid}_title">
   <title id="{uid}_title">{escape(spec["repo"])} ({escape(spec["badge"])})</title>
-{base_defs(uid, t, badge_color)}
+{defs}
 {card_shell(uid, w, h, t, badge_color)}
 
-  <!-- owner / repo header -->
-  <text x="22" y="32" class="mono" font-size="11" fill="{t["fg_dim"]}">{escape(owner)}/</text>
-  <text x="22" y="59" class="sans" font-size="19" font-weight="700" fill="{t["fg"]}">{escape(repo)}</text>
+  <!-- official project icon + owner / repo header -->
+  <g transform="translate(22, 22)">
+    {icon_body}
+  </g>
+  <text x="68" y="35" class="mono" font-size="11" fill="{t["fg_dim"]}">{escape(owner)}/</text>
+  <text x="68" y="57" class="sans" font-size="18.5" font-weight="700" fill="{t["fg"]}">{escape(repo)}</text>
   {badge_svg}
 
   <!-- project summary -->
